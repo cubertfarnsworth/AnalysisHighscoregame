@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Interaktives Mathematik-Highscorespiel zu Potenzfunktionen und ganzrationalen Funktionen.">
+  <title>Funktionen-Challenge | Mathe-Highscore</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#start" aria-label="Zur Startseite">
+        <span class="brand-mark">ƒ</span>
+        <span><strong>Funktionen</strong><small>MATHE-CHALLENGE</small></span>
+      </a>
+      <div class="topbar-right">
+        <div class="mini-stat"><span class="stat-icon">🏆</span><span><small>HIGHSCORE</small><strong id="top-highscore">0</strong></span></div>
+        <button class="icon-button" id="help-button" type="button" aria-label="Spielregeln anzeigen" title="Spielregeln">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="start-screen" class="screen welcome-screen">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> DEINE MATHE-CHALLENGE</div>
+          <h1>Knack die<br><span class="gradient-text">Funktionen!</span></h1>
+          <p class="hero-lead">Teste dein Wissen, rechne selbst und lies Informationen direkt aus Graphen ab. Sammle Punkte und knacke deinen persönlichen Highscore.</p>
+          <div class="feature-row">
+            <span>✦ 30 Aufgaben pro Runde</span><span>✦ 5 Aufgabentypen</span><span>✦ Direktes Feedback</span>
+          </div>
+          <button class="primary-button start-button" id="start-button" type="button">Spiel starten <span>→</span></button>
+          <p class="privacy-note">Dein Highscore wird nur lokal in diesem Browser gespeichert.</p>
+        </div>
+        <div class="hero-visual" aria-label="Dekorative mathematische Funktionskurven">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="math-card card-one"><small>FUNKTION</small><strong>f(x) = x²</strong><span class="tiny-curve">⌒</span></div>
+          <div class="math-card card-two"><small>GLOBALVERHALTEN</small><strong>x → ∞</strong><span>f(x) → ∞ <b>↗</b></span></div>
+          <div class="math-card card-three"><small>SYMMETRIE</small><strong>f(−x) = f(x)</strong><span>y-Achse</span></div>
+          <div class="hero-axis"><span>y</span><svg viewBox="0 0 420 300" role="img" aria-label="Parabel und kubischer Funktionsgraph"><defs><linearGradient id="curveGrad" x1="0" x2="1"><stop offset="0" stop-color="#8d7cff"/><stop offset="1" stop-color="#32d6c5"/></linearGradient></defs><path d="M15 150H405 M210 18V284" stroke="#71829c" stroke-opacity=".35" stroke-width="1.5"/><path d="M15 244 Q210 -135 405 244" fill="none" stroke="url(#curveGrad)" stroke-width="4" stroke-linecap="round"/><path d="M18 45 C105 38 132 260 210 150 S315 40 402 255" fill="none" stroke="#f5b95f" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 8"/><circle cx="210" cy="150" r="5" fill="#fff"/></svg><span class="x-label">x</span></div>
+        </div>
+        <div class="topic-strip">
+          <div><b>01</b><span>Eigenschaften</span></div><div><b>02</b><span>Rechnen</span></div><div><b>03</b><span>Wertetabellen</span></div><div><b>04</b><span>Graphen lesen</span></div><div><b>05</b><span>Schnittpunkte</span></div>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen hidden" aria-live="polite">
+        <div class="game-heading">
+          <div><div class="eyebrow">RUNDE <span id="round-number">01</span> · FUNKTIONEN-CHALLENGE</div><h2 id="stage-title">Aufgabe 1 von 30</h2></div>
+          <button class="ghost-button" id="quit-button" type="button">Runde beenden</button>
+        </div>
+        <div class="dashboard">
+          <div class="progress-panel">
+            <div class="progress-meta"><span>FORTSCHRITT</span><strong id="progress-label">1 / 30</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+          <div class="score-panel"><span class="score-icon">✦</span><div><small>PUNKTE</small><strong id="score-value">0</strong></div></div>
+          <div class="streak-panel"><span>🔥</span><div><small>SERIE</small><strong id="streak-value">0</strong></div></div>
+        </div>
+
+        <article class="question-card" id="question-card">
+          <div class="question-meta"><span class="topic-pill" id="topic-pill">SYMMETRIE</span><span class="difficulty-pill" id="difficulty-pill">GRUNDLAGEN</span><span class="points-pill" id="points-pill">+50 P</span></div>
+          <h3 id="question-title">Frage wird geladen …</h3>
+          <p class="question-description" id="question-description"></p>
+          <div id="visual-area" class="visual-area"></div>
+          <div id="answer-area" class="answer-area"></div>
+          <div id="feedback-area" class="feedback-area" aria-live="polite"></div>
+          <div class="question-actions">
+            <span class="keyboard-hint">Tipp: Bei Zahlen sind auch Dezimalkommas möglich.</span>
+            <button class="primary-button check-button" id="check-button" type="button" disabled>Antwort prüfen <span>✓</span></button>
+            <button class="primary-button next-button hidden" id="next-button" type="button">Weiter <span>→</span></button>
+          </div>
+        </article>
+      </section>
+
+      <section id="result-screen" class="screen result-screen hidden">
+        <div class="result-hero">
+          <div class="result-trophy">🏆</div>
+          <div class="eyebrow">RUNDE ABGESCHLOSSEN</div>
+          <h2 id="result-title">Stark gemacht!</h2>
+          <p id="result-subtitle">Hier ist deine Auswertung.</p>
+          <div class="final-score"><strong id="final-score">0</strong><span> PUNKTE</span></div>
+          <div class="result-badge" id="result-badge">FUNKTIONEN-TALENT</div>
+          <div class="result-stats">
+            <div><strong id="correct-count">0</strong><span>Richtig</span></div>
+            <div><strong id="wrong-count">0</strong><span>Falsch</span></div>
+            <div><strong id="accuracy-count">0%</strong><span>Trefferquote</span></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-heading"><div><span class="eyebrow">DEIN LERN-CHECK</span><h3>Das kannst du noch üben</h3></div><span class="review-icon">✎</span></div>
+          <div id="topic-review" class="topic-review"></div>
+        </div>
+        <div class="result-actions"><button class="primary-button" id="replay-button" type="button">Neue Runde starten <span>↻</span></button><button class="secondary-button" id="home-button" type="button">Zur Startseite</button></div>
+      </section>
+    </main>
+
+    <footer><span>ƒ</span> LERNEN · RECHNEN · DURCHBLICKEN <span class="footer-dot">●</span> © FUNKTIONEN-CHALLENGE</footer>
+  </div>
+
+  <dialog id="help-dialog" class="help-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">SO FUNKTIONIERT'S</span><h2>Spielregeln</h2></div><button class="icon-button close-dialog" type="button" aria-label="Schließen">×</button></div>
+    <div class="help-content">
+      <p>Eine Runde besteht aus <strong>30 gemischten Aufgaben</strong> zu Potenzfunktionen und ganzrationalen Funktionen.</p>
+      <div class="help-rule"><b>①</b><span><strong>Wissen auswählen</strong><small>Wähle die passende Antwort aus vier Möglichkeiten.</small></span></div>
+      <div class="help-rule"><b>②</b><span><strong>Selbst rechnen</strong><small>Trage Funktionswerte, Nullstellen und fehlende Tabellenwerte ein. Mehrere Felder müssen vollständig ausgefüllt werden.</small></span></div>
+      <div class="help-rule"><b>③</b><span><strong>Graphen untersuchen</strong><small>Lies Nullstellen, Schnittpunkte und Funktionswerte ab oder bestimme Symmetrie, Monotonie und Globalverhalten.</small></span></div>
+      <div class="help-rule"><b>④</b><span><strong>Punkte sammeln</strong><small>Richtige Antworten bringen je nach Schwierigkeit 50 bis 150 Punkte. Für drei richtige Antworten in Folge gibt es einen Serienbonus.</small></span></div>
+      <p class="help-footnote">Bei falschen Antworten siehst du die richtige Lösung und eine kurze Erklärung. Dein persönlicher Highscore bleibt auf diesem Gerät gespeichert.</p>
+    </div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
